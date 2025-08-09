@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div id="root">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2>Admin Dashboard</h2>
+            <ul>
+                <li><a href="#dashboard" class="nav-link active" data-section="dashboard"><i class="fas fa-tachometer-alt"></i> <span class="sidebar-item-text">Dashboard</span></a></li>
+                <li><a href="#products" class="nav-link" data-section="products"><i class="fas fa-box"></i> <span class="sidebar-item-text">Products</span></a></li>
+                <li><a href="#orders" class="nav-link" data-section="orders"><i class="fas fa-shopping-cart"></i> <span class="sidebar-item-text">Orders</span></a></li>
+                <li><a href="#customers" class="nav-link" data-section="customers"><i class="fas fa-users"></i> <span class="sidebar-item-text">Customers</span></a></li>
+                <li><a href="#reports" class="nav-link" data-section="reports"><i class="fas fa-chart-line"></i> <span class="sidebar-item-text">Reports</span></a></li>
+                <li><a href="#settings" class="nav-link" data-section="settings"><i class="fas fa-cog"></i> <span class="sidebar-item-text">Settings</span></a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <p>&copy; 2023 Admin Dashboard</p>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <button class="toggle-button"><i class="fas fa-bars"></i></button>
+                    <h1 id="main-title">Dashboard</h1>
+                </div>
+                <div class="user-profile">
+                    <img src="https://via.placeholder.com/40" alt="User Avatar">
+                    <span>John Doe</span>
+                </div>
+            </header>
+
+            <!-- Dashboard Content Sections -->
+            <section id="dashboard-section" class="dashboard-section active">
+                <div class="dashboard-cards">
+                    <div class="card sales">
+                        <h3>Total Sales</h3>
+                        <p>$<span id="total-sales">15,000</span></p>
+                    </div>
+                    <div class="card users">
+                        <h3>New Users</h3>
+                        <p><span id="new-users">1,200</span></p>
+                    </div>
+                    <div class="card orders">
+                        <h3>Pending Orders</h3>
+                        <p><span id="pending-orders">50</span></p>
+                    </div>
+                </div>
+
+                <div class="charts-section">
+                    <div class="chart-container">
+                        <h3>Sales Over Time</h3>
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Users Growth</h3>
+                        <canvas id="usersChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="data-table-section">
+                    <h3>Recent Transactions</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Item</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transaction-list">
+                            <tr>
+                                <td>#12345</td>
+                                <td>Laptop</td>
+                                <td>$1200</td>
+                                <td>Completed</td>
+                            </tr>
+                            <tr>
+                                <td>#12346</td>
+                                <td>Mouse</td>
+                                <td>$25</td>
+                                <td>Pending</td>
+                            </tr>
+                            <tr>
+                                <td>#12347</td>
+                                <td>Keyboard</td>
+                                <td>$75</td>
+                                <td>Completed</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="products-section" class="dashboard-section">
+                <h2>Products Management</h2>
+                <div class="product-list">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product ID</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>PROD001</td>
+                                <td>Wireless Mouse</td>
+                                <td>Electronics</td>
+                                <td>$25.00</td>
+                                <td>150</td>
+                                <td><button class="btn-edit">Edit</button> <button class="btn-delete">Delete</button></td>
+                            </tr>
+                            <tr>
+                                <td>PROD002</td>
+                                <td>Mechanical Keyboard</td>
+                                <td>Electronics</td>
+                                <td>$75.00</td>
+                                <td>80</td>
+                                <td><button class="btn-edit">Edit</button> <button class="btn-delete">Delete</button></td>
+                            </tr>
+                            <tr>
+                                <td>PROD003</td>
+                                <td>USB-C Hub</td>
+                                <td>Accessories</td>
+                                <td>$40.00</td>
+                                <td>200</td>
+                                <td><button class="btn-edit">Edit</button> <button class="btn-delete">Delete</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="orders-section" class="dashboard-section">
+                <h2>Orders Management</h2>
+                <div class="order-list">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>ORD001</td>
+                                <td>Alice Smith</td>
+                                <td>2023-10-26</td>
+                                <td>$1200.00</td>
+                                <td>Shipped</td>
+                                <td><button class="btn-view">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>ORD002</td>
+                                <td>Bob Johnson</td>
+                                <td>2023-10-25</td>
+                                <td>$25.00</td>
+                                <td>Pending</td>
+                                <td><button class="btn-view">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>ORD003</td>
+                                <td>Charlie Brown</td>
+                                <td>2023-10-24</td>
+                                <td>$75.00</td>
+                                <td>Delivered</td>
+                                <td><button class="btn-view">View</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="customers-section" class="dashboard-section">
+                <h2>Customers Management</h2>
+                <div class="customer-list">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Customer ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>CUST001</td>
+                                <td>Alice Smith</td>
+                                <td>alice@example.com</td>
+                                <td>555-1234</td>
+                                <td><button class="btn-edit">Edit</button></td>
+                            </tr>
+                            <tr>
+                                <td>CUST002</td>
+                                <td>Bob Johnson</td>
+                                <td>bob@example.com</td>
+                                <td>555-5678</td>
+                                <td><button class="btn-edit">Edit</button></td>
+                            </tr>
+                            <tr>
+                                <td>CUST003</td>
+                                <td>Charlie Brown</td>
+                                <td>charlie@example.com</td>
+                                <td>555-9012</td>
+                                <td><button class="btn-edit">Edit</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="reports-section" class="dashboard-section">
+                <h2>Reports Overview</h2>
+                <div class="report-overview">
+                    <h3>Sales Report</h3>
+                    <p>Detailed sales performance over the last quarter.</p>
+                    <button class="btn-view-report">View Sales Report</button>
+
+                    <h3>User Engagement Report</h3>
+                    <p>Analysis of user activity and retention.</p>
+                    <button class="btn-view-report">View User Report</button>
+
+                    <h3>Inventory Report</h3>
+                    <p>Current stock levels and product availability.</p>
+                    <button class="btn-view-report">View Inventory Report</button>
+                </div>
+            </section>
+
+            <section id="settings-section" class="dashboard-section">
+                <h2>Settings</h2>
+                <div class="settings-form">
+                    <div class="form-group">
+                        <label for="site-name">Site Name:</label>
+                        <input type="text" id="site-name" value="Admin Dashboard">
+                    </div>
+                    <div class="form-group">
+                        <label for="admin-email">Admin Email:</label>
+                        <input type="email" id="admin-email" value="admin@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="notifications">Email Notifications:</label>
+                        <input type="checkbox" id="notifications" checked>
+                    </div>
+                    <button class="btn-save-settings">Save Settings</button>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <p>Admin Dashboard &copy; 2023</p>
+            </footer>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
